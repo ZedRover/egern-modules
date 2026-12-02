@@ -1,0 +1,8 @@
+#!name=两步路去广告
+#!desc=拦截 *.2bulu.com 路径中含 splash、advert、popup、banner 的请求（不区分大小写），返回空 body 的 404。需已开启 HTTPS 解密并信任 CA；模块不能打开 MITM 总开关。
+
+[Map Local]
+(?i)^https?://.*\.2bulu\.com/.*(splash|advert|popup|banner).* data-type=text data="" status-code=404
+
+[MITM]
+hostname = %APPEND% *.2bulu.com
